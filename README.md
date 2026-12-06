@@ -1,21 +1,25 @@
-# Darshan Sivakumar portfolio
+# Darshan Sivakumar · Portfolio
 
-Files:
-- index.html: the whole site (HTML, CSS and JavaScript in one file)
+A single-page portfolio: `index.html` holds all the HTML, CSS and JavaScript. There is no build step.
+Fonts load from Google Fonts.
 
 ## Run locally
-You can double-click index.html to open it, or serve the folder:
+Open `index.html` in a browser, or serve the folder:
 
-    cd portfolio
-    python -m http.server 8000
+    python3 -m http.server 8000   # then visit http://localhost:8000
 
-Then open http://localhost:8000
+## Deploy on Render (static site, free)
 
-## Host for free
-Upload index.html to any static host:
-- GitHub Pages: push them to a repo, then Settings > Pages > deploy from the main branch
-- Netlify or Vercel: drag the folder onto their dashboard
-- AWS S3 static website hosting, or Oracle Cloud Object Storage
+### Option A: Blueprint (uses render.yaml)
+1. Create a new GitHub repository and push these three files to it (`index.html`, `render.yaml`, `README.md`).
+2. In the Render dashboard choose **New > Blueprint**, connect the repository and confirm.
+3. Render reads `render.yaml`, creates the static site `darshan-portfolio` and gives you a URL ending in `.onrender.com`.
 
-## Edit content
-Projects and skills are the PROJECTS and SKILLS arrays near the top of the <script> in index.html. About, Contact and links are plain HTML.
+### Option B: Static Site form
+1. Push the files to a GitHub repository.
+2. In Render choose **New > Static Site** and pick the repository.
+3. Set **Build Command** to `echo "No build step"` and **Publish Directory** to `.`
+4. Click **Create Static Site**.
+
+Every push to the main branch redeploys automatically.
+To use your own domain, open the site in Render, go to **Settings > Custom Domains**, and follow the DNS steps.

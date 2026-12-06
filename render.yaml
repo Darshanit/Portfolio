@@ -1,0 +1,17 @@
+# Render Blueprint: deploys this folder as a free static site on Render's CDN.
+services:
+  - type: web
+    name: darshan-portfolio
+    runtime: static
+    buildCommand: echo "No build step, plain HTML"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
